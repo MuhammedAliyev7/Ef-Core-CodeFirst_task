@@ -1,0 +1,19 @@
+@model SimpleStoreSite.Models.Order
+
+<h2>Order Details</h2>
+
+<ul>
+    <li><b>Id:</b> @Model.Id</li>
+    <li><b>Product:</b> @(Model.Product?.Name ?? "-")</li>
+    <li><b>Category:</b> @(Model.Product?.Category?.Name ?? "-")</li>
+    <li><b>Quantity:</b> @Model.Quantity</li>
+    <li><b>Unit Price:</b> @Model.UnitPrice</li>
+    <li><b>Total:</b> @Model.Total</li>
+    <li><b>Date:</b> @Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</li>
+</ul>
+
+<div class="grid">
+    <a class="btn" href="/Orders/Edit/@Model.Id">Edit</a>
+    <a class="btn danger" href="/Orders/Delete/@Model.Id">Delete</a>
+    <a class="btn ghost" href="/Orders">Back</a>
+</div>
